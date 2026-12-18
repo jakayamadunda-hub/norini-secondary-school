@@ -1,1 +1,73 @@
-
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORINI SECONDARY SCHOOL | S3379 - Kongwa, Dodoma</title>
+<style>
+  :root{ --blue:#0b3d91; --blue-deep:#062a63; --yellow:#ffcc00; --white:#ffffff; }
+  *{box-sizing:border-box;}
+  body{ margin:0; min-height:100vh; font-family:'Segoe UI', Arial, sans-serif; color:var(--white); background:var(--blue-deep); overflow-x:hidden; }
+  body::before{ content:""; position:fixed; top:0; left:0; right:0; bottom:0; z-index:-2; background:url("https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1920&q=80") center center / cover no-repeat; }
+  body::after{ content:""; position:fixed; top:0; left:0; right:0; bottom:0; z-index:-1; background: linear-gradient(150deg, rgba(6,26,64,.90) 0%, rgba(11,61,145,.80) 50%, rgba(6,26,64,.94) 100%); }
+  .page{ max-width:1100px; margin:0 auto; padding:0 16px 10px; }
+  #siriBtn{ position:fixed; top:8px; right:10px; z-index:9999; width:22px; height:22px; border:none; background:transparent; color:rgba(255,255,255,0.35); font-size:16px; cursor:pointer; font-weight:bold; }
+  #adminPanel{ display:none; position:fixed; top:0; left:0; right:0; bottom:0; z-index:10000; background:rgba(0,0,0,0.75); align-items:center; justify-content:center; padding:15px; }
+  #adminPanel.show{ display:flex; }
+  .adminBox{ background:white; color:#062a63; width:100%; max-width:420px; border-radius:20px; padding:22px; text-align:left; }
+  .adminBox h3{ margin:0 0 10px; color:#0b3d91; text-align:center; }
+  .adminBox p{ font-size:13px; color:#555; text-align:center; margin:0 0 12px; }
+  .adminBox label{ font-size:13px; font-weight:bold; }
+  .adminBox select, .adminBox input{ width:100%; padding:12px; margin:5px 0 12px; border-radius:10px; border:2px solid #0b3d91; font-size:15px; }
+  .adminBox button{ width:100%; padding:13px; border:none; border-radius:10px; font-weight:900; cursor:pointer; margin-top:5px; }
+  .btnSave{ background:#0b3d91; color:white; } .btnClose{ background:#eee; color:#333; }
+  #adminMsg{ text-align:center; font-weight:bold; font-size:14px; min-height:20px; margin-top:8px; }
+  #orodhaCustom{ font-size:13px; margin-top:10px; background:#f0f4ff; border-radius:10px; padding:10px; }
+  .header{ text-align:center; padding:46px 8px 8px; }
+  .crest{ width:78px; height:78px; margin:0 auto 16px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900; color:var(--blue-deep); background:linear-gradient(145deg, #ffd633, #ffb300); }
+  .header h1{ margin:0; font-size:clamp(1.7rem, 5.5vw, 3rem); font-weight:900; line-height:1.15; text-transform:uppercase; }
+  .header h1 span{ color:var(--yellow); }
+  .sub{ display:inline-block; margin:16px auto 0; padding:8px 20px; border-radius:999px; background:rgba(255,255,255,.12); border:1px solid rgba(255,204,0,.55); color:var(--yellow); font-weight:700; }
+  .motto{ margin:14px 0 0; font-style:italic; font-size:.95rem; color:rgba(255,255,255,.82); }
+  .glass{ background:rgba(255,255,255,.11); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.22); border-radius:24px; box-shadow:0 24px 60px rgba(0,0,0,.42); }
+  .search{ max-width:680px; margin:38px auto 0; padding:34px 24px 30px; text-align:center; position:relative; overflow:hidden; }
+  .search h2{ margin:0 0 6px; } .hint{ margin:0 0 22px; font-size:.92rem; color:rgba(255,255,255,.78); }
+  .search-row{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .search-row select, .search-row input{ flex:1 1 230px; padding:15px 16px; font-size:1rem; font-weight:600; color:var(--blue-deep); background:rgba(255,255,255,.95); border:2px solid rgba(255,204,0,.55); border-radius:14px; }
+  .search button{ margin-top:18px; width:100%; max-width:420px; padding:17px 24px; font-size:1.05rem; font-weight:900; color:var(--blue-deep); background:linear-gradient(135deg, #ffd633, #ffb300); border:none; border-radius:14px; cursor:pointer; }
+  #jibu{ margin-top:16px; min-height:26px; font-size:.98rem; font-weight:700; }
+  .bado{ color:#ff8080; } .poa{ color:#5ee68a; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:22px; margin:26px auto 0; }
+  .card{ padding:26px 22px 24px; position:relative; overflow:hidden; }
+  .card-head{ display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+  .icon{ width:56px; height:56px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; border-radius:16px; background:linear-gradient(145deg, rgba(255,204,0,.95), rgba(255,152,0,.9)); }
+  .btn{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 0; padding:14px 18px; border-radius:14px; text-decoration:none; font-weight:800; color:#ffffff; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); }
+  .btn .go{ color:var(--yellow); font-size:.85rem; } .btn:hover{ background:var(--yellow); color:var(--blue-deep); }
+  .footer{ max-width:1000px; margin:40px auto 0; padding:22px 16px 34px; text-align:center; font-size:.9rem; color:rgba(255,255,255,.82); border-top:1px solid rgba(255,255,255,.16); }
+  .footer b{ color:var(--yellow); }
+</style>
+</head>
+<body>
+<button id="siriBtn" onclick="funguaSiri()" title="Admin">o</button>
+<div id="adminPanel"><div class="adminBox"><h3>🔐 SEHEMU YA SIRI - ADMIN</h3><p>Karibu Jakaya Madunda. Weka link mpya ya matokeo hapa.</p><label>Kidato</label><select id="adminKidato"><option value="ftna">FORM 2 (FTNA)</option><option value="csee">FORM 4 (CSEE)</option></select><label>Mwaka (mfano: 2026)</label><input type="number" id="adminMwaka" placeholder="2026"><label>Link ya Matokeo (Paste hapa)</label><input type="text" id="adminLink" placeholder="https://onlinesys.necta.go.tz/results/..."><button class="btnSave" onclick="hifadhiLink()">HIFADHI LINK ✅</button><div id="adminMsg"></div><div id="orodhaCustom"></div><button class="btnClose" onclick="fungaSiri()">Funga ✖</button></div></div>
+<div class="page">
+<header class="header"><div class="crest">N</div><h1><span>NORINI</span> SECONDARY SCHOOL</h1><p class="sub">S3379 &bull; KONGWA, DODOMA</p><p class="motto">Elimu ni Ufunguo wa Maisha</p></header>
+<section class="glass search"><h2>🔍 TAFTA MATOKEO KWA MWAKA</h2><p class="hint">Chagua Kidato, andika Mwaka, bonyeza Tafuta</p><div class="search-row"><select id="kidato"><option value="ftna">FORM 2 (FTNA)</option><option value="csee">FORM 4 (CSEE)</option></select><input type="number" id="mwaka" placeholder="Andika Mwaka mfano: 2024"></div><button onclick="tafuta()">TAFUTA MATOKEO</button><div id="jibu"></div></section>
+<div class="grid">
+<div class="glass card"><div class="card-head"><span class="icon">🎓</span><h2>FORM 4 <small>CSEE</small></h2></div><a class="btn" href="https://onlinesys.necta.go.tz/results/2023/csee/results/s3379.htm" target="_blank"><span>FORM 4 &middot; 2023</span><span class="go">Angalia ➜</span></a><a class="btn" href="https://onlinesys.necta.go.tz/results/2024/csee/results/s3379.htm" target="_blank"><span>FORM 4 &middot; 2024</span><span class="go">Angalia ➜</span></a><a class="btn" href="https://onlinesys.necta.go.tz/results/2025/csee/results/s3379.htm" target="_blank"><span>FORM 4 &middot; 2025</span><span class="go">Angalia ➜</span></a></div>
+<div class="glass card"><div class="card-head"><span class="icon">📖</span><h2>FORM 2 <small>FTNA</small></h2></div><a class="btn" href="https://onlinesys.necta.go.tz/results/2023/ftna/results/S3379.htm" target="_blank"><span>FORM 2 &middot; 2023</span><span class="go">Angalia ➜</span></a><a class="btn" href="https://onlinesys.necta.go.tz/results/2024/ftna/results/S3379.htm" target="_blank"><span>FORM 2 &middot; 2024</span><span class="go">Angalia ➜</span></a><a class="btn" href="https://onlinesys.necta.go.tz/results/2025/ftna/results/S3379.htm" target="_blank"><span>FORM 2 &middot; 2025</span><span class="go">Angalia ➜</span></a></div>
+</div>
+<footer class="footer">Website Imetengenezwa na Developer: <b>Jakaya Madunda</b></footer>
+</div>
+<script>
+var linksZaMsingi = { "ftna-2023": "https://onlinesys.necta.go.tz/results/2023/ftna/results/S3379.htm", "ftna-2024": "https://onlinesys.necta.go.tz/results/2024/ftna/results/S3379.htm", "ftna-2025": "https://onlinesys.necta.go.tz/results/2025/ftna/results/S3379.htm", "csee-2023": "https://onlinesys.necta.go.tz/results/2023/csee/results/s3379.htm", "csee-2024": "https://onlinesys.necta.go.tz/results/2024/csee/results/s3379.htm", "csee-2025": "https://onlinesys.necta.go.tz/results/2025/csee/results/s3379.htm" };
+function pataLinksZote(){ var custom={}; try{ custom=JSON.parse(localStorage.getItem("norini_custom_links")||"{}"); }catch(e){ custom={}; } return Object.assign({}, linksZaMsingi, custom); }
+function tafuta(){ var kidato=document.getElementById("kidato").value; var mwaka=document.getElementById("mwaka").value; var jibu=document.getElementById("jibu"); var links=pataLinksZote(); var ufunguo=kidato+"-"+mwaka; if(mwaka==""){ jibu.innerHTML="<span class='bado'>Tafadhali andika Mwaka kwanza, mfano 2024</span>"; } else if(links[ufunguo]){ jibu.innerHTML="<span class='poa'>Matokeo yapo! Inafunguka...</span>"; window.open(links[ufunguo], "_blank"); } else if(mwaka<2023){ jibu.innerHTML="<span class='bado'>Samahani, Developer wa mfumo huu, Jakaya Madunda, hakuweka miaka chini ya 2023. Tafadhali jaribu 2023, 2024 au 2025.</span>"; } else { jibu.innerHTML="<span class='bado'>Samahani, Matokeo ya mwaka "+mwaka+" BADO HAYAJATOKA. Tafadhali jaribu 2023, 2024 au 2025.</span>"; } }
+function funguaSiri(){ document.getElementById("adminPanel").classList.add("show"); onyeshaOrodha(); }
+function fungaSiri(){ document.getElementById("adminPanel").classList.remove("show"); }
+function hifadhiLink(){ var kidato=document.getElementById("adminKidato").value; var mwaka=document.getElementById("adminMwaka").value; var link=document.getElementById("adminLink").value.trim(); var msg=document.getElementById("adminMsg"); if(!mwaka||!link){ msg.innerHTML="<span style='color:red'>Weka Mwaka na Link kwanza!</span>"; return; } if(!link.startsWith("http")){ msg.innerHTML="<span style='color:red'>Link lazima ianze na https://</span>"; return; } var custom={}; try{ custom=JSON.parse(localStorage.getItem("norini_custom_links")||"{}"); }catch(e){ custom={}; } custom[kidato+"-"+mwaka]=link; localStorage.setItem("norini_custom_links", JSON.stringify(custom)); msg.innerHTML="<span style='color:green'>Imehifadhiwa! Sasa mtu akisearch "+kidato+" "+mwaka+" ataona matokeo.</span>"; document.getElementById("adminMwaka").value=""; document.getElementById("adminLink").value=""; onyeshaOrodha(); }
+function onyeshaOrodha(){ var custom={}; try{ custom=JSON.parse(localStorage.getItem("norini_custom_links")||"{}"); }catch(e){ custom={}; } var keys=Object.keys(custom); var div=document.getElementById("orodhaCustom"); if(keys.length==0){ div.innerHTML="Hakuna link mpya uliyoweka bado."; } else{ var h="<b>Link ulizoweka:</b><br>"; keys.forEach(function(k){ h+="✅ "+k+" <button onclick=\"futaLink('"+k+"')\" style='width:auto;padding:2px 8px;margin:2px;'>Futa</button><br>"; }); div.innerHTML=h; } }
+function futaLink(k){ var custom=JSON.parse(localStorage.getItem("norini_custom_links")||"{}"); delete custom[k]; localStorage.setItem("norini_custom_links", JSON.stringify(custom)); onyeshaOrodha(); }
+</script>
+</body>
+</html>
